@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card shadow">
+<div class="card-body">
+<h5>Today's Hours</h5>
+<h2>{{ hours.total or 0 }} / 8</h2>
+</div>
+</div>
+</div>
+
+</div>
+<br>
+
+<table class="table table-bordered table-striped">
+<tr>
+<th>Employee</th>
+<th>Task</th>
+<th>Hours</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+
+{% for t in tasks %}
+<tr>
+<td>{{ t.employee_name }}</td>
+<td>{{ t.task_title }}</td>
+<td>{{ t.hours_spent }}</td>
+<td>
+<span class="badge bg-{{ 'success' if t.status=='Completed' else 'warning' }}">
+{{ t.status }}
+</span>
+</td>
+<td>{{ t.task_date }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
+
