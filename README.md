@@ -1,93 +1,463 @@
-# ai-attrition-app
+# Employee Daily Task Management System
 
+Production-ready Flask application deployed on Google Kubernetes Engine (GKE) using GitOps workflow with GitLab CI/CD and ArgoCD.
 
+---
 
-## Getting started
+# Project Overview
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The Employee Daily Task Management System is a cloud-native web application developed using Python Flask and MySQL.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+This application helps organizations manage and monitor employee daily work activities, task progress, productivity, and work-hour tracking from a centralized dashboard.
 
-## Add your files
+The project also demonstrates an enterprise-level DevOps implementation using:
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- GitLab CI/CD
+- Docker
+- ArgoCD
+- Kubernetes (GKE)
+- Cloud SQL (MySQL)
+- GitOps Deployment Workflow
 
+---
+
+# Application Purpose
+
+The main purpose of this application is to simplify employee daily task tracking and improve team productivity management.
+
+Organizations can use this application to:
+
+- Track employee daily work
+- Monitor task completion status
+- Maintain daily activity records
+- Calculate work hours
+- Generate productivity visibility
+- Improve reporting and task management
+
+This project was also created to demonstrate real-world DevOps and Kubernetes deployment practices for production environments.
+
+---
+
+# Key Features
+
+- Employee task management dashboard
+- Add and manage daily tasks
+- Task history tracking
+- Daily work-hour calculation
+- Flask + MySQL integration
+- GitOps deployment using ArgoCD
+- Automated CI/CD pipeline with GitLab
+- Kubernetes deployment on GKE
+- Horizontal Pod Autoscaling (HPA)
+- ResourceQuota and resource limits
+- Secure Secret management
+- Production-ready health checks
+
+---
+
+# Application Workflow
+
+```text
+Employee Adds Task
+        ↓
+Flask Application Processes Request
+        ↓
+Task Stored in MySQL Database
+        ↓
+Dashboard Displays Task Details
+        ↓
+Manager Monitors Productivity & Work Hours
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/gitops3330217/ai-attrition-app.git
-git branch -M main
-git push -uf origin main
+
+---
+
+# DevOps / GitOps Architecture
+
+```text
+Developer
+   ↓
+GitLab Repository
+   ↓
+GitLab CI/CD Pipeline
+   ↓
+Docker Image Build
+   ↓
+Artifact Registry
+   ↓
+GitOps Repository
+   ↓
+ArgoCD
+   ↓
+GKE Cluster
+   ↓
+Cloud SQL MySQL
+   ↓
+Employee Task Management Application
 ```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/gitops3330217/ai-attrition-app/-/settings/integrations)
+# Technology Stack
 
-## Collaborate with your team
+| Category | Technology |
+|---|---|
+| Frontend | HTML, CSS, Bootstrap |
+| Backend | Python Flask |
+| Database | MySQL (Cloud SQL) |
+| Containerization | Docker |
+| CI/CD | GitLab CI/CD |
+| GitOps | ArgoCD |
+| Container Orchestration | Kubernetes (GKE) |
+| Cloud Provider | Google Cloud Platform |
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+---
 
-## Test and Deploy
+# Flask Application Flow
 
-Use the built-in continuous integration in GitLab.
+## Dashboard Route
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+```python
+@app.route('/')
+def dashboard():
+```
 
-***
+### Purpose
+- Displays all employee tasks
+- Shows total daily working hours
+- Fetches data from MySQL database
 
-# Editing this README
+---
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Add Task Route
 
-## Suggestions for a good README
+```python
+@app.route('/add', methods=['GET', 'POST'])
+def add_task():
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### Purpose
+- Add employee daily tasks
+- Store task details in MySQL database
 
-## Name
-Choose a self-explaining name for your project.
+---
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## View Task Route
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```python
+@app.route('/view')
+def view_tasks():
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Purpose
+- View all employee task records
+- Display task history
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# Database Table Structure
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## employee_tasks
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+| Column Name | Description |
+|---|---|
+| employee_name | Employee name |
+| task_title | Task title |
+| task_description | Task description |
+| hours_spent | Time spent on task |
+| status | Task status |
+| task_date | Task creation date |
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+---
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+# Kubernetes Deployment Configuration
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## deployment.yaml
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: employee-task-app
 
-## License
-For open source projects, say how it is licensed.
+---
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: employee-task-resourcequota
+  namespace: employee-task-app
+
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 4Gi
+    limits.cpu: "4"
+    limits.memory: 8Gi
+    pods: "10"
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: employee-task-app
+  namespace: employee-task-app
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: employee-task-app
+
+  template:
+    metadata:
+      labels:
+        app: employee-task-app
+
+    spec:
+      containers:
+      - name: employee-task-app
+
+        image: asia-south1-docker.pkg.dev/devopsmar26/employee-task-app/employee-task-app:latest
+
+        ports:
+        - containerPort: 5000
+
+        envFrom:
+        - configMapRef:
+            name: employee-task-config
+
+        - secretRef:
+            name: employee-task-secret
+
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 5000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 5000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+
+---
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: employee-task-hpa
+  namespace: employee-task-app
+
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: employee-task-app
+
+  minReplicas: 2
+  maxReplicas: 5
+
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+
+      target:
+        type: Utilization
+        averageUtilization: 70
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: employee-task-service
+  namespace: employee-task-app
+
+spec:
+  type: LoadBalancer
+
+  selector:
+    app: employee-task-app
+
+  ports:
+    - port: 80
+      targetPort: 5000
+```
+
+---
+
+# configmap.yaml
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: employee-task-config
+  namespace: employee-task-app
+
+data:
+  MYSQL_HOST: "172.29.64.xx"
+  MYSQL_USER: "vms"
+  MYSQL_DB: "daily-task"
+```
+
+---
+
+# secret.yaml
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: employee-task-secret
+  namespace: employee-task-app
+
+type: Opaque
+
+stringData:
+  MYSQL_PASSWORD: "your-password"
+```
+
+---
+
+# GitOps Deployment Flow
+
+## Step 1 — Developer Pushes Code
+
+Developer pushes application code to GitLab repository.
+
+---
+
+## Step 2 — GitLab CI/CD Pipeline Starts
+
+Pipeline automatically:
+
+- Builds Docker image
+- Pushes image to Artifact Registry
+- Updates Kubernetes GitOps repository
+
+---
+
+## Step 3 — ArgoCD Detects Changes
+
+ArgoCD continuously monitors GitOps repository.
+
+When changes are detected:
+
+- ArgoCD automatically syncs Kubernetes cluster
+
+---
+
+## Step 4 — GKE Deployment
+
+Kubernetes deploys:
+
+- Namespace
+- Deployment
+- Service
+- ConfigMap
+- Secret
+- HPA
+- ResourceQuota
+
+---
+
+## Step 5 — Application Accessible
+
+LoadBalancer service exposes application externally.
+
+Users access application using external IP.
+
+---
+
+# Kubernetes Commands
+
+## Check Pods
+
+```bash
+kubectl get pods -n employee-task-app
+```
+
+## Check Services
+
+```bash
+kubectl get svc -n employee-task-app
+```
+
+## Check HPA
+
+```bash
+kubectl get hpa -n employee-task-app
+```
+
+## Check ResourceQuota
+
+```bash
+kubectl get resourcequota -n employee-task-app
+```
+
+## View Logs
+
+```bash
+kubectl logs POD_NAME -n employee-task-app
+```
+
+---
+
+# Production Features Implemented
+
+- GitOps deployment workflow
+- Kubernetes autoscaling
+- Resource management
+- Namespace isolation
+- Health checks
+- Cloud-native deployment
+- Secure secret management
+- CI/CD automation
+- High availability deployment
+
+---
+
+# Future Improvements
+
+- User authentication
+- RBAC implementation
+- Monitoring with Prometheus & Grafana
+- Helm chart deployment
+- Terraform automation
+- HTTPS Ingress
+- Backup & Disaster Recovery
+
+---
+
+# About Me
+
+## Shekhar Shukla
+
+GCP DevOps Engineer with experience in:
+
+- Google Cloud Platform (GCP)
+- GitLab CI/CD
+- Docker
+- Kubernetes (GKE)
+- ArgoCD
+- Cloud SQL
+- Linux Administration
+- DevOps Automation
+
+---
