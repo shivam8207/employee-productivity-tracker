@@ -447,7 +447,7 @@ kubectl logs POD_NAME -n employee-task-app
 
 # About Me
 
-## Shekhar Shukla
+## Shivam Sen
 
 GCP DevOps Engineer with experience in:
 
